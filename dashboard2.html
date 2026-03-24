@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Portal — Stackly IT Solutions</title>
+  <meta name="description" content="Stackly customer analytics dashboard — IT support metrics, infrastructure health, ticket history, and service coverage." />
+  <link rel="stylesheet" href="css/style.css" /><link rel="stylesheet" href="css/responsive.css" />
+  <style>body{background:var(--bg-dark);} .sidebar-logo{font-family:var(--font-heading);font-size:1.2rem;font-weight:700;background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:32px;display:flex;align-items:center;gap:8px;} .sidebar-section-title{font-size:0.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin:20px 0 8px 14px;} .map-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:0 auto;max-width:400px;} .map-cell{width:100%;aspect-ratio:1;border-radius:2px;background:rgba(37,99,235,0.08);transition:var(--transition);cursor:pointer;} .map-cell.hot1{background:rgba(37,99,235,0.2);}.map-cell.hot2{background:rgba(37,99,235,0.4);}.map-cell.hot3{background:rgba(37,99,235,0.65);}.map-cell.hot4{background:rgba(37,99,235,0.9);}.map-cell:hover{transform:scale(1.3);z-index:10;}</style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand"><img src="logo.webp" alt="Stackly Logo" style="height:36px; width:auto;"></a>
+  <div class="navbar-links">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="services.html">Services</a><a href="solutions.html">Solutions</a>
+    <a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+    <div style="display:flex; gap:10px; margin-left:14px;">
+      <a href="login.html" class="btn btn-ghost btn-sm" style="padding:7px 16px; border-radius:var(--radius-pill);">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm" style="padding:7px 16px; border-radius:var(--radius-pill);">Register</a>
+    </div>
+  </div>
+  <button class="navbar-mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+</nav>
+<div class="navbar-mobile" id="mobileNav">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+  <a href="solutions.html">Solutions</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+  <div class="mobile-access-section" style="display:flex; flex-direction:column; gap:10px; padding:15px; border-top:1px solid rgba(255,255,255,0.05); margin-top:10px;">
+    <a href="login.html" class="btn btn-outline" style="width:100%; justify-content:center;">Login</a>
+    <a href="register.html" class="btn btn-primary" style="width:100%; justify-content:center;">Register</a>
+  </div>
+</div>
+<div class="dashboard-layout">
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-logo"><span>⬡</span> Stackly</div>
+    <div class="sidebar-section-title">My Account</div>
+    <a href="dashboard2.html" class="sidebar-nav-item active"><span class="icon">📈</span> Customer Dashboard</a>
+    <a href="404.html" class="sidebar-nav-item"><span class="icon">🛒</span> Active SLAs</a>
+    <div class="sidebar-section-title">Support</div>
+    <a href="#throughput" class="sidebar-nav-item"><span class="icon">🎫</span> My Tickets</a>
+    <a href="#genomics" class="sidebar-nav-item"><span class="icon">💻</span> IT Assets</a>
+    <a href="#instruments" class="sidebar-nav-item"><span class="icon">⏳</span> Project Progress</a>
+    <div class="sidebar-section-title">Documents</div>
+    <a href="404.html" class="sidebar-nav-item"><span class="icon">📋</span> Monthly Reports</a>
+    <a href="404.html" class="sidebar-nav-item"><span class="icon">💳</span> Invoices & Billing</a>
+    <div class="sidebar-section-title">Profile</div>
+    <a href="contact.html" class="sidebar-nav-item"><span class="icon">✉️</span> Contact Account Mgr</a>
+    <a href="login.html" class="sidebar-nav-item"><span class="icon">🔑</span> Sign Out</a>
+  </aside>
+  <main class="dashboard-main">
+    <div class="dashboard-header" style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <div>
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Customer Portal</span></div>
+        <h1 class="dashboard-title">IT Services Portal</h1>
+        <p class="dashboard-subtitle">Your IT support metrics, tickets &amp; infrastructure health · <span id="lastUpdated2"></span></p>
+      </div>
+      <div id="userProfile" style="display:flex; align-items:center; gap:12px; background:var(--bg-card); padding:8px 16px; border-radius:var(--radius-pill); border:1px solid var(--border);">
+        <div style="width:32px; height:32px; border-radius:50%; background:var(--gradient-primary); display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff;" id="userInitial">C</div>
+        <div style="font-size:0.85rem; font-weight:600; color:var(--text-primary);" id="userEmailDisplay">client@org.com</div>
+      </div>
+    </div>
+    <div style="margin-bottom:24px; border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-card); border:1px solid var(--border); max-height:180px;">
+      <img src="dashboard2_img.webp" alt="Client Dashboard Activity" style="width:100%; height:180px; object-fit:cover; display:block;">
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Tickets Resolved</div>
+        <div class="metric-value" data-target="145" style="-webkit-text-fill-color:initial;">0</div>
+        <div class="metric-change up">↑ 12% this month</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Mean Resolution Time</div>
+        <div class="metric-value" style="-webkit-text-fill-color:initial;">1.4h</div>
+        <div class="metric-change up">↓ 0.6h vs Q1 SLA</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Cloud Uptime SLA</div>
+        <div class="metric-value" style="color:#22c55e;-webkit-text-fill-color:#22c55e;">99.98%</div>
+        <div class="metric-change up">↑ Exceeding contractual SLA</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">CSAT Score</div>
+        <div class="metric-value" data-target="98" data-suffix="%" style="-webkit-text-fill-color:initial;">0%</div>
+        <div class="metric-change up">↑ Customer Satisfaction</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:20px;margin-bottom:24px;" id="throughput">
+      <div class="chart-container reveal" id="threats">
+        <div class="chart-title">Support Ticket Distribution</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:5px;"><span>📧 Email & Comms</span><span style="color:var(--primary);">38%</span></div><div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="height:100%;width:38%;background:var(--gradient-primary);border-radius:4px;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:5px;"><span>💻 Hardware Issues</span><span style="color:var(--secondary-light);">24%</span></div><div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="height:100%;width:24%;background:linear-gradient(135deg,#7c3aed,#a78bfa);border-radius:4px;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:5px;"><span>🔐 Access & Identity</span><span style="color:var(--accent);">18%</span></div><div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="height:100%;width:18%;background:linear-gradient(135deg,#06b6d4,#0ea5e9);border-radius:4px;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:5px;"><span>🌐 Network/VPN</span><span style="color:var(--accent2);">12%</span></div><div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="height:100%;width:12%;background:linear-gradient(135deg,#f59e0b,#fbbf24);border-radius:4px;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:5px;"><span>☁️ Cloud Services</span><span style="color:#22c55e;">8%</span></div><div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="height:100%;width:8%;background:linear-gradient(135deg,#22c55e,#4ade80);border-radius:4px;"></div></div></div>
+        </div>
+      </div>
+      <div class="chart-container reveal reveal-delay-1">
+        <div class="chart-title">Tickets Resolved — 2025</div>
+        <div class="chart-bars" style="height:180px;">
+          <div class="chart-bar" style="height:39%;" title="Jan: 98"></div>
+          <div class="chart-bar" style="height:52%;" title="Feb: 130"></div>
+          <div class="chart-bar" style="height:45%;" title="Mar: 112"></div>
+          <div class="chart-bar" style="height:68%;" title="Apr: 170"></div>
+          <div class="chart-bar" style="height:74%;" title="May: 185"></div>
+          <div class="chart-bar" style="height:82%;" title="Jun: 205"></div>
+          <div class="chart-bar" style="height:91%;" title="Jul: 228"></div>
+          <div class="chart-bar" style="height:78%;" title="Aug: 195"></div>
+          <div class="chart-bar" style="height:62%;" title="Sep: 155"></div>
+          <div class="chart-bar" style="height:84%;" title="Oct: 210"></div>
+          <div class="chart-bar" style="height:92%;" title="Nov: 230"></div>
+          <div class="chart-bar" style="height:100%;" title="Dec: 250"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:0.72rem;color:var(--text-muted);">
+          <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+        </div>
+        <div style="margin-top:14px;padding:10px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius-sm);font-size:0.82rem;color:#22c55e;">
+          ↑ Total 2025: 1,940 tickets resolved — 98% within SLA
+        </div>
+      </div>
+    </div>
+    <div class="chart-container reveal" id="coverage">
+      <div class="chart-title">🖥️ Service Desk Activity Heatmap — Last 10 Weeks</div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:20px;">Each cell = 1 day block. Darker = higher ticket volume. Hover for details.</p>
+      <div class="map-grid">
+        <script>
+          ;(function(){let h='';for(let i=0;i<70;i++){const r=Math.random();let cl='';if(r>.85)cl='hot4';else if(r>.65)cl='hot3';else if(r>.4)cl='hot2';else if(r>.2)cl='hot1';h+=`<div class="map-cell ${cl}" title="Day ${i+1}: ${Math.round(r*14)} tickets"></div>`;}document.write(h);})();
+        </script>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:16px;justify-content:flex-end;">
+        <span style="font-size:0.75rem;color:var(--text-muted);">Lower volume</span>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(37,99,235,0.08);"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(37,99,235,0.2);"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(37,99,235,0.4);"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(37,99,235,0.65);"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(37,99,235,0.9);"></div>
+        <span style="font-size:0.75rem;color:var(--text-muted);">Peak volume</span>
+      </div>
+    </div>
+  </main>
+</div>
+<button id="scrollTop">↑</button>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('lastUpdated2').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+', '+new Date().toLocaleDateString('en-IN');
+  const dt=document.getElementById('dropdownTrigger'),nd=document.getElementById('navDropdown');
+  if(dt){dt.addEventListener('click',e=>{e.stopPropagation();nd.classList.toggle('open')});document.addEventListener('click',()=>nd.classList.remove('open'));}
+  const urlParams = new URLSearchParams(window.location.search);
+  const emailParam = urlParams.get('email');
+  if (emailParam) {
+    document.getElementById('userEmailDisplay').textContent = emailParam;
+    document.getElementById('userInitial').textContent = emailParam.charAt(0).toUpperCase();
+  }
+</script>
+</body></html>

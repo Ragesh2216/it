@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stackly — Enterprise IT Solutions Platform</title>
+  <meta name="description" content="Stackly delivers cutting-edge IT solutions including cloud computing, software development, network infrastructure, IT consulting, and managed IT support services." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <img src="logo.webp" alt="Stackly Logo" class="preloader-logo" style="height:48px; width:auto; margin:0 auto;">
+    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <img src="logo.webp" alt="Stackly Logo" style="height:36px; width:auto;">
+  </a>
+  <div class="navbar-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <div style="display:flex; gap:10px; margin-left:14px;">
+      <a href="login.html" class="btn btn-ghost btn-sm" style="padding:7px 16px; border-radius:var(--radius-pill);">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm" style="padding:7px 16px; border-radius:var(--radius-pill);">Register</a>
+    </div>
+  </div>
+  <button class="navbar-mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="navbar-mobile" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="solutions.html">Solutions</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+  <div class="mobile-access-section" style="display:flex; flex-direction:column; gap:10px; padding:15px; border-top:1px solid rgba(255,255,255,0.05); margin-top:10px;">
+    <a href="login.html" class="btn btn-outline" style="width:100%; justify-content:center;">Login</a>
+    <a href="register.html" class="btn btn-primary" style="width:100%; justify-content:center;">Register</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">
+      <span class="dot"></span>
+      IT Solutions &amp; Services · Salem, India
+    </div>
+    <h1 class="hero-title">
+      Powering <span class="gradient-text">Digital Growth</span><br>with Smart IT Solutions
+    </h1>
+    <p class="hero-desc">
+      Stackly delivers end-to-end IT services — from cloud infrastructure and software development to network management and 24/7 managed IT support for enterprises across India.
+    </p>
+    <div class="hero-actions">
+      <a href="solutions.html" class="btn btn-primary btn-lg">Explore IT Solutions ↗</a>
+      <a href="about.html" class="btn btn-outline btn-lg">About Our Team</a>
+    </div>
+  </div>
+
+  <div class="hero-visual" style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-glow);border:1px solid var(--border);">
+    <img src="hero_cyber.webp" alt="IT Operations Dashboard" style="width:100%;height:auto;object-fit:cover;display:block;">
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">IT News</div>
+  <div style="overflow:hidden;flex:1;">
+    <div class="ticker-track">
+      <span class="ticker-item">Cloud migration reduces infrastructure costs by 40% for enterprise clients</span>
+      <span class="ticker-item">Stackly's managed IT support achieves 99.9% uptime SLA across all accounts</span>
+      <span class="ticker-item">New AI-powered helpdesk resolves tickets 3x faster than traditional systems</span>
+      <span class="ticker-item">Digital transformation projects delivered on-time for 120+ enterprise partners</span>
+      <span class="ticker-item">Stackly DevOps platform cuts software deployment time from weeks to days</span>
+      <span class="ticker-item">Hybrid cloud adoption accelerates — 70% of enterprises migrating by 2026</span>
+      <span class="ticker-item">Cloud migration reduces infrastructure costs by 40% for enterprise clients</span>
+      <span class="ticker-item">Stackly's managed IT support achieves 99.9% uptime SLA across all accounts</span>
+      <span class="ticker-item">New AI-powered helpdesk resolves tickets 3x faster than traditional systems</span>
+      <span class="ticker-item">Digital transformation projects delivered on-time for 120+ enterprise partners</span>
+      <span class="ticker-item">Stackly DevOps platform cuts software deployment time from weeks to days</span>
+      <span class="ticker-item">Hybrid cloud adoption accelerates — 70% of enterprises migrating by 2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="section-sm" style="background:var(--bg-card);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="grid-4">
+      <div class="stat-block reveal">
+        <span class="stat-value" data-target="99" data-suffix="%">0%</span>
+        <span class="stat-label">Uptime Guaranteed</span>
+      </div>
+      <div class="stat-block reveal reveal-delay-1">
+        <span class="stat-value" data-target="5000" data-suffix="+">0+</span>
+        <span class="stat-label">Users Supported</span>
+      </div>
+      <div class="stat-block reveal reveal-delay-2">
+        <span class="stat-value" data-target="120" data-suffix="+">0+</span>
+        <span class="stat-label">Enterprise Partners</span>
+      </div>
+      <div class="stat-block reveal reveal-delay-3">
+        <span class="stat-value" data-target="10" data-suffix="+ yrs">0</span>
+        <span class="stat-label">Industry Experience</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">IT Services Platform</div>
+      <h2 class="section-title">Core <span>IT</span> Capabilities</h2>
+      <p class="section-subtitle">End-to-end IT infrastructure management — from cloud hosting and software development to network support and digital transformation consulting.</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:56px;">
+      <div class="feature-card reveal">
+        <div class="card-icon">☁️</div>
+        <div class="feature-card-num">01</div>
+        <h3 class="card-title">Cloud Computing &amp; Migration</h3>
+        <p class="card-text">Seamless migration to AWS, Azure, or GCP. Scalable cloud infrastructure design, deployment, and ongoing management for enterprises.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="card-icon">💻</div>
+        <div class="feature-card-num">02</div>
+        <h3 class="card-title">Software Development</h3>
+        <p class="card-text">Custom enterprise software, web applications, and mobile apps built with agile methodology, modern frameworks, and DevOps practices.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="card-icon">🌐</div>
+        <div class="feature-card-num">03</div>
+        <h3 class="card-title">Network Infrastructure</h3>
+        <p class="card-text">Design, deployment, and management of enterprise LAN/WAN networks, SD-WAN, Wi-Fi, and VPN solutions for distributed teams.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="card-icon">🤖</div>
+        <div class="feature-card-num">04</div>
+        <h3 class="card-title">AI &amp; Data Analytics</h3>
+        <p class="card-text">Machine learning solutions, business intelligence dashboards, and big data pipelines that transform raw data into actionable insights.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="card-icon">🛠️</div>
+        <div class="feature-card-num">05</div>
+        <h3 class="card-title">Managed IT Support</h3>
+        <p class="card-text">24/7 helpdesk, remote monitoring, patch management, and proactive IT maintenance ensuring maximum uptime and productivity.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="card-icon">📋</div>
+        <div class="feature-card-num">06</div>
+        <h3 class="card-title">IT Consulting &amp; Strategy</h3>
+        <p class="card-text">Digital transformation roadmaps, technology audits, vendor management, and CTO-as-a-service for growing organisations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-gradient"></div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="grid-2" style="gap:64px;">
+      <div class="reveal">
+        <div class="section-tag">Our IT Delivery Process</div>
+        <h2 class="section-title">From <span>Assessment to Solutions</span></h2>
+        <p class="section-subtitle">Our streamlined IT delivery pipeline ensures every project is scoped, executed, and supported with precision and transparency.</p>
+
+        <div style="margin-top:40px;display:flex;flex-direction:column;gap:28px;">
+          <div style="display:flex;gap:20px;align-items:flex-start;">
+            <div class="step-number">1</div>
+            <div>
+              <h4 style="font-family:var(--font-heading);font-size:1rem;font-weight:600;margin-bottom:6px;">Discovery &amp; IT Audit</h4>
+              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.7;">We assess your existing IT infrastructure, identify gaps, and align technology with your business goals.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:20px;align-items:flex-start;">
+            <div class="step-number">2</div>
+            <div>
+              <h4 style="font-family:var(--font-heading);font-size:1rem;font-weight:600;margin-bottom:6px;">Solution Design &amp; Planning</h4>
+              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.7;">Our architects design tailored IT solutions, select the right technologies, and create implementation roadmaps.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:20px;align-items:flex-start;">
+            <div class="step-number">3</div>
+            <div>
+              <h4 style="font-family:var(--font-heading);font-size:1rem;font-weight:600;margin-bottom:6px;">Deployment &amp; Ongoing Support</h4>
+              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.7;">We deploy solutions with minimal disruption, then provide 24/7 monitoring and support to ensure continued performance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;">
+        <h4 style="font-family:var(--font-heading);font-size:1rem;font-weight:600;margin-bottom:20px;color:var(--text-secondary);">Service Performance</h4>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:6px;"><span>Cloud Uptime</span><span style="color:var(--primary);">99.9%</span></div>
+            <div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="height:100%;width:99.9%;background:var(--gradient-primary);border-radius:3px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:6px;"><span>Ticket Resolution Rate</span><span style="color:var(--secondary-light);">98.5%</span></div>
+            <div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="height:100%;width:98.5%;background:linear-gradient(135deg,#7c3aed,#a78bfa);border-radius:3px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:6px;"><span>Project On-Time Delivery</span><span style="color:var(--accent);">96.2%</span></div>
+            <div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="height:100%;width:96.2%;background:linear-gradient(135deg,#06b6d4,#0ea5e9);border-radius:3px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:6px;"><span>Client Satisfaction Score</span><span style="color:var(--accent2);">97.8%</span></div>
+            <div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="height:100%;width:97.8%;background:linear-gradient(135deg,#f59e0b,#fbbf24);border-radius:3px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:6px;"><span>Cost Savings for Clients</span><span style="color:#22c55e;">Avg 35%</span></div>
+            <div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="height:100%;width:90%;background:linear-gradient(135deg,#22c55e,#4ade80);border-radius:3px;"></div></div>
+          </div>
+        </div>
+        <div style="margin-top:24px;padding:16px;background:var(--bg-glass2);border:1px solid var(--border);border-radius:var(--radius-sm);text-align:center;">
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:4px;">Overall Client Satisfaction</div>
+          <div style="font-size:2.5rem;font-weight:800;font-family:var(--font-heading);background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">97.8%</div>
+          <div style="font-size:0.8rem;color:#22c55e;">↑ Industry-leading service quality</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IT SERVICE AREAS -->
+<section class="section" style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">IT Domains</div>
+      <h2 class="section-title">IT Solutions Across <span>Every Business Need</span></h2>
+    </div>
+    <div class="grid-4" style="margin-top:48px;">
+      <div class="card reveal" style="text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:14px;">☁️</div>
+        <h3 class="card-title">Cloud Services</h3>
+        <p class="card-text">Public, private, and hybrid cloud architectures, cloud-native app development, and cost-optimised cloud management.</p>
+      </div>
+      <div class="card reveal reveal-delay-1" style="text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:14px;">💻</div>
+        <h3 class="card-title">Enterprise Software</h3>
+        <p class="card-text">ERP, CRM, HRMS, and custom business application development with seamless integration across your IT ecosystem.</p>
+      </div>
+      <div class="card reveal reveal-delay-2" style="text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:14px;">🌐</div>
+        <h3 class="card-title">Network &amp; Communication</h3>
+        <p class="card-text">Structured cabling, VoIP, SD-WAN, and wireless networking solutions for offices, campuses, and remote teams.</p>
+      </div>
+      <div class="card reveal reveal-delay-3" style="text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:14px;">📊</div>
+        <h3 class="card-title">Data &amp; Analytics</h3>
+        <p class="card-text">Data warehousing, BI dashboards, predictive analytics, and AI-powered reporting to drive smarter business decisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div>
+        <img src="logo.webp" alt="Stackly" class="footer-brand" style="height:40px; width:auto; margin-bottom:14px;">
+        <p class="footer-desc">Delivering enterprise IT solutions at the intersection of cloud, software, and intelligent infrastructure management.</p>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:16px;">📍 Stackly Salem, India</p>
+        <div class="footer-socials">
+          <a href="404.html" class="footer-social-btn" title="Twitter">𝕏</a>
+          <a href="404.html" class="footer-social-btn" title="LinkedIn">in</a>
+          <a href="404.html" class="footer-social-btn" title="GitHub">⌥</a>
+          <a href="404.html" class="footer-social-btn" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">IT Services</div>
+        <div class="footer-links">
+          <a href="services.html">Cloud Computing</a>
+          <a href="services.html">Software Development</a>
+          <a href="services.html">Managed IT Support</a>
+          <a href="solutions.html">IT Solutions</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="about.html">About Us</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+          <a href="login.html">Portal Login</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-links">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Service</a>
+          <a href="404.html">ISO 9001 Certified</a>
+          <a href="404.html">SLA Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Stackly IT Solutions. All rights reserved.</span>
+      <span>Built with ♥ in Salem, India</span>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="js/main.js"></script>
+<script>
+  const dropdownTrigger = document.getElementById('dropdownTrigger');
+  const navDropdown = document.getElementById('navDropdown');
+  if (dropdownTrigger) {
+    dropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navDropdown.classList.toggle('open');
+    });
+    document.addEventListener('click', () => navDropdown.classList.remove('open'));
+  }
+</script>
+</body>
+</html>
