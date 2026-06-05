@@ -227,3 +227,222 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     }
   });
 });
+
+// ── Custom Cursor Follower ──────────────────────────────
+(function initCustomCursor() {
+  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+
+  const cursor = document.createElement('div');
+  const follower = document.createElement('div');
+  cursor.className = 'custom-cursor';
+  follower.className = 'custom-cursor-follower';
+  document.body.appendChild(cursor);
+  document.body.appendChild(follower);
+
+  let mouseX = 0, mouseY = 0;
+  let followerX = 0, followerY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  }, { passive: true });
+
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    follower.style.left = followerX + 'px';
+    follower.style.top = followerY + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  requestAnimationFrame(animateFollower);
+
+  const hoverables = 'a, button, .card, .feature-card, .pricing-card, .metric-card, .sidebar-nav-item, input, textarea, select, .tag';
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.closest(hoverables)) {
+      follower.classList.add('hovering');
+    }
+  });
+  document.addEventListener('mouseout', (e) => {
+    if (!e.target.closest(hoverables)) {
+      follower.classList.remove('hovering');
+    }
+  });
+})();
+
+// ── Advanced Scroll Reveals ───────────────────────────
+const advancedRevealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom').forEach(el => {
+  advancedRevealObserver.observe(el);
+});
+
+// ── Chart Bar Animations ───────────────────────────────
+const chartObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.height = entry.target.getAttribute('data-height') || '4px';
+      chartObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('.chart-bar').forEach(bar => {
+  const h = bar.style.height || bar.getAttribute('style')?.match(/height:\s*([\d\.]+%?)/)?.[1];
+  if (h) {
+    bar.setAttribute('data-height', h + (h.endsWith('%') ? '' : '%'));
+    bar.style.height = '0px';
+    chartObserver.observe(bar);
+  }
+});
+
+// ── Progress Bar Fill Animations ───────────────────────
+const progressObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.width = entry.target.getAttribute('data-width') || '100%';
+      progressObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('.chart-container div div[style*="width:"], .reveal div div[style*="width:"]').forEach(fill => {
+  const w = fill.style.width || fill.getAttribute('style')?.match(/width:\s*([\d\.]+%?)/)?.[1];
+  if (w && w !== '100%') {
+    fill.setAttribute('data-width', w + (w.endsWith('%') ? '' : '%'));
+    fill.style.width = '0%';
+    fill.style.transition = 'width 1.2s cubic-bezier(0.16, 1, 0.3, 1)';
+    progressObserver.observe(fill);
+  }
+});
+
+// ── New Features: Pricing Switch Toggle ──────────────────
+(function initPricingToggle() {
+  const billingToggle = document.getElementById('billingToggle');
+  const priceAmounts = document.querySelectorAll('.price-amount');
+  const yearlyAnnouncements = document.querySelectorAll('.yearly-announcement');
+  const toggleLabels = document.querySelectorAll('.pricing-toggle-label');
+
+  if (billingToggle) {
+    billingToggle.addEventListener('change', () => {
+      const isYearly = billingToggle.checked;
+
+      // Toggle label active states
+      toggleLabels.forEach(label => {
+        const type = label.getAttribute('data-billing');
+        label.classList.toggle('active', (isYearly && type === 'yearly') || (!isYearly && type === 'monthly'));
+      });
+
+      // Update price values
+      priceAmounts.forEach(amount => {
+        const val = isYearly ? amount.getAttribute('data-yearly') : amount.getAttribute('data-monthly');
+        amount.textContent = val;
+      });
+
+      // Show/hide yearly billing details
+      yearlyAnnouncements.forEach(ann => {
+        ann.style.display = isYearly ? 'block' : 'none';
+      });
+    });
+  }
+})();
+
+// ── New Features: Testimonials Carousel Slider ───────────
+(function initTestimonialsSlider() {
+  const track = document.querySelector('.testimonials-track');
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const prevBtn = document.querySelector('.slider-prev');
+  const nextBtn = document.querySelector('.slider-next');
+  const dotsContainer = document.querySelector('.slider-dots-container');
+
+  if (!track || slides.length === 0 || !dotsContainer) return;
+
+  let currentIndex = 0;
+  const slideCount = slides.length;
+  let autoPlayTimer = null;
+
+  // Create dot indicators
+  dotsContainer.innerHTML = '';
+  for (let i = 0; i < slideCount; i++) {
+    const dot = document.createElement('div');
+    dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+    dot.setAttribute('data-index', i);
+    dotsContainer.appendChild(dot);
+  }
+
+  const dots = dotsContainer.querySelectorAll('.slider-dot');
+
+  function goToSlide(index) {
+    if (index < 0) index = slideCount - 1;
+    if (index >= slideCount) index = 0;
+    currentIndex = index;
+
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+    // Update active dot classes
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  function nextSlide() {
+    goToSlide(currentIndex + 1);
+  }
+
+  function prevSlide() {
+    goToSlide(currentIndex - 1);
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      resetAutoPlay();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      resetAutoPlay();
+    });
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      const index = parseInt(e.target.getAttribute('data-index'));
+      goToSlide(index);
+      resetAutoPlay();
+    });
+  });
+
+  function startAutoPlay() {
+    autoPlayTimer = setInterval(nextSlide, 6000);
+  }
+
+  function stopAutoPlay() {
+    if (autoPlayTimer) clearInterval(autoPlayTimer);
+  }
+
+  function resetAutoPlay() {
+    stopAutoPlay();
+    startAutoPlay();
+  }
+
+  // Start autoplay
+  startAutoPlay();
+
+  // Pause slides when mouse hovers over container
+  const container = document.querySelector('.testimonials-slider-container');
+  if (container) {
+    container.addEventListener('mouseenter', stopAutoPlay);
+    container.addEventListener('mouseleave', startAutoPlay);
+  }
+})();
+

@@ -9,7 +9,7 @@
 </head>
 <body>
 <nav class="navbar">
-  <a href="index.html" class="navbar-brand"><img src="logo.webp" alt="Stackly Logo" style="height:36px; width:auto;"></a>
+  <a href="index.html" class="navbar-brand"><img src="logo.svg" alt="Stackly Logo" style="height:36px; width:auto;"></a>
   <div class="navbar-links">
     <a href="index.html">Home</a><a href="about.html">About</a>
     <a href="services.html">Services</a><a href="solutions.html">Solutions</a>
@@ -48,8 +48,10 @@
     <div class="sidebar-section-title">Account</div>
     <a href="login.html" class="sidebar-nav-item"><span class="icon">🔑</span> Sign Out</a>
   </aside>
-  <main class="dashboard-main">
-    <div class="dashboard-header" style="display:flex; justify-content:space-between; align-items:flex-start;">
+  <main class="dashboard-main" style="position:relative; overflow:hidden;">
+    <div class="hero-orb hero-orb-1" style="top:-100px; right:-100px; width:400px; height:400px; opacity:0.6; position:absolute; border-radius:50%; pointer-events:none; filter:blur(80px);"></div>
+    <div class="hero-orb hero-orb-2" style="bottom:-100px; left:-100px; width:350px; height:350px; opacity:0.5; position:absolute; border-radius:50%; pointer-events:none; filter:blur(80px);"></div>
+    <div class="dashboard-header" style="display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:2;">
       <div>
         <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>IT Dashboard</span></div>
         <h1 class="dashboard-title">IT Operations Dashboard</h1>

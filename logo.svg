@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" width="160" height="40" fill="none">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+
+  <!-- 3D Stack Icon -->
+  <g id="icon">
+    <!-- Bottom Block -->
+    <path d="M20 22 L32 26 L20 30 L8 26 Z" fill="url(#logoGradient)" fill-opacity="0.85" />
+    <path d="M8 26 L8 28.5 L20 32.5 L20 30 Z" fill="url(#logoGradient)" fill-opacity="0.65" />
+    <path d="M32 26 L32 28.5 L20 32.5 L20 30 Z" fill="url(#logoGradient)" fill-opacity="0.5" />
+
+    <!-- Middle Block -->
+    <path d="M20 14 L32 18 L20 22 L8 18 Z" fill="url(#logoGradient)" fill-opacity="0.95" />
+    <path d="M8 18 L8 20.5 L20 24.5 L20 22 Z" fill="url(#logoGradient)" fill-opacity="0.75" />
+    <path d="M32 18 L32 20.5 L20 24.5 L20 22 Z" fill="url(#logoGradient)" fill-opacity="0.6" />
+
+    <!-- Top Block -->
+    <path d="M20 6 L32 10 L20 14 L8 10 Z" fill="url(#logoGradient)" fill-opacity="1" />
+    <path d="M8 10 L8 12.5 L20 16.5 L20 14 Z" fill="url(#logoGradient)" fill-opacity="0.85" />
+    <path d="M32 10 L32 12.5 L20 16.5 L20 14 Z" fill="url(#logoGradient)" fill-opacity="0.7" />
+  </g>
+
+  <!-- Brand Text -->
+  <text x="44" y="27" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="22" font-weight="700" fill="#f8fafc" letter-spacing="-0.03em">
+    Stack<tspan fill="url(#logoGradient)">ly</tspan>
+  </text>
+</svg>

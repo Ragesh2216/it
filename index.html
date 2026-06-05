@@ -13,7 +13,7 @@
 <!-- Preloader -->
 <div id="preloader">
   <div class="preloader-inner">
-    <img src="logo.webp" alt="Stackly Logo" class="preloader-logo" style="height:48px; width:auto; margin:0 auto;">
+    <img src="logo.svg" alt="Stackly Logo" class="preloader-logo" style="height:48px; width:auto; margin:0 auto;">
     <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
   </div>
 </div>
@@ -21,7 +21,7 @@
 <!-- Navbar -->
 <nav class="navbar">
   <a href="index.html" class="navbar-brand">
-    <img src="logo.webp" alt="Stackly Logo" style="height:36px; width:auto;">
+    <img src="logo.svg" alt="Stackly Logo" style="height:36px; width:auto;">
   </a>
   <div class="navbar-links">
     <a href="index.html" class="active">Home</a>
@@ -279,12 +279,422 @@
   </div>
 </section>
 
+<!-- TECH STACK & COMPLIANCE -->
+<section class="section" id="tech-stack" style="border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">Enterprise Stack</div>
+      <h2 class="section-title">Our <span>Tech Stack</span> &amp; Security</h2>
+      <p class="section-subtitle">We deploy enterprise-grade, highly secure, and modern technology frameworks to guarantee scalability and compliance for your operations.</p>
+    </div>
+
+    <div class="tech-grid">
+      <!-- Kubernetes / Docker -->
+      <div class="tech-card reveal">
+        <div class="tech-icon">🐳</div>
+        <h3 class="card-title">Containerisation &amp; K8s</h3>
+        <p class="card-text">Kubernetes orchestration, Docker containers, and microservices architecture design for zero-downtime rolling updates.</p>
+        <div class="tech-badges">
+          <span class="badge badge-purple">Kubernetes</span>
+          <span class="badge badge-blue">Docker</span>
+          <span class="badge badge-primary">Helm</span>
+        </div>
+      </div>
+
+      <!-- Cloud Infrastructure -->
+      <div class="tech-card reveal reveal-delay-1">
+        <div class="tech-icon">☁️</div>
+        <h3 class="card-title">Multi-Cloud Ops</h3>
+        <p class="card-text">Fully managed deployments across AWS, Microsoft Azure, and GCP utilizing Infrastructure as Code (IaC) with Terraform.</p>
+        <div class="tech-badges">
+          <span class="badge badge-blue">AWS</span>
+          <span class="badge badge-purple">Azure</span>
+          <span class="badge badge-yellow">Terraform</span>
+        </div>
+      </div>
+
+      <!-- CI/CD DevOps Pipelines -->
+      <div class="tech-card reveal reveal-delay-2">
+        <div class="tech-icon">⚙️</div>
+        <h3 class="card-title">CI/CD &amp; DevOps</h3>
+        <p class="card-text">Automated testing, build pipelines, and automated application delivery setups that shorten release cycles safely.</p>
+        <div class="tech-badges">
+          <span class="badge badge-primary">GitHub Actions</span>
+          <span class="badge badge-purple">Jenkins</span>
+          <span class="badge badge-blue">GitLab</span>
+        </div>
+      </div>
+
+      <!-- Security & Compliance -->
+      <div class="tech-card reveal reveal-delay-3">
+        <div class="tech-icon">🛡️</div>
+        <h3 class="card-title">Security &amp; Standards</h3>
+        <p class="card-text">ISO 9001, SOC2, and GDPR compliant networks. Penetration testing, end-to-end data encryption, and advanced IAM controls.</p>
+        <div class="tech-badges">
+          <span class="badge badge-yellow">SOC2 Type II</span>
+          <span class="badge badge-primary">GDPR</span>
+          <span class="badge badge-blue">ISO 27001</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE TIER & PRICING PRICING CALCULATOR -->
+<section class="section" id="pricing-calculator" style="background:var(--bg-card); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">Flexible Packages</div>
+      <h2 class="section-title">Transparent <span>Service Packages</span></h2>
+      <p class="section-subtitle">Select the IT domain that matches your business needs. Switch between monthly and yearly billing to unlock major discounts.</p>
+    </div>
+
+    <!-- Monthly / Yearly Toggle Switch -->
+    <div class="pricing-toggle-container reveal">
+      <span class="pricing-toggle-label active" data-billing="monthly">Monthly Billing</span>
+      <label class="pricing-switch">
+        <input type="checkbox" id="billingToggle">
+        <span class="pricing-slider"></span>
+      </label>
+      <span class="pricing-toggle-label" data-billing="yearly">Yearly Billing</span>
+      <span class="discount-badge">Save 20%</span>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="pricing-tabs tab-group reveal">
+      <button class="pricing-tab-btn tab-btn active" data-tab="cloud-migration">Cloud Migration</button>
+      <button class="pricing-tab-btn tab-btn" data-tab="custom-software">Custom Software Dev</button>
+      <button class="pricing-tab-btn tab-btn" data-tab="managed-support">Managed IT Support</button>
+    </div>
+
+    <!-- Tab Panels -->
+    <!-- PANEL 1: Cloud Migration -->
+    <div class="tab-panel active" data-panel="cloud-migration">
+      <div class="grid-3">
+        <!-- Tier 1 -->
+        <div class="pricing-card reveal">
+          <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--primary-light); margin-bottom:12px;">Cloud Entry</div>
+          <div class="pricing-price">
+            <sup>$</sup><span class="price-amount" data-monthly="149" data-yearly="119">149</span><span>/mo</span>
+            <div class="yearly-announcement" style="display:none; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Billed annually ($1,428/yr)</div>
+          </div>
+          <p class="card-text" style="margin-top:12px;">Perfect for small teams migrating basic web servers or databases to public cloud platforms.</p>
+          <ul class="pricing-features">
+            <li>Single cloud provider setup (AWS/GCP)</li>
+            <li>Up to 3 microservices deployment</li>
+            <li>Basic VPC &amp; Firewall network configuration</li>
+            <li>99.9% uptime SLA guarantee</li>
+            <li>Business hours email support</li>
+          </ul>
+          <a href="contact.html?package=cloud-entry" class="btn btn-ghost" style="width:100%; justify-content:center; margin-top:20px;">Get Started</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="pricing-card featured reveal reveal-delay-1">
+          <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--secondary-light); margin-bottom:12px;">Cloud Scale</div>
+          <div class="pricing-price">
+            <sup>$</sup><span class="price-amount" data-monthly="299" data-yearly="239">299</span><span>/mo</span>
+            <div class="yearly-announcement" style="display:none; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Billed annually ($2,868/yr)</div>
+          </div>
+          <p class="card-text" style="margin-top:12px;">Our most popular tier. Designed for growing companies migrating their full business workflows.</p>
+          <ul class="pricing-features">
+            <li>Multi-cloud redundant architecture</li>
+            <li>Kubernetes &amp; container scaling</li>
+            <li>CI/CD automated deployment setup</li>
+            <li>99.99% uptime SLA</li>
+            <li>24/7 priority helpdesk support</li>
+          </ul>
+          <a href="contact.html?package=cloud-scale" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:20px; box-shadow:none;">Select Plan</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card reveal reveal-delay-2">
+          <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--accent); margin-bottom:12px;">Cloud Enterprise</div>
+          <div class="pricing-price">
+            <sup>$</sup><span class="price-amount" data-monthly="499" data-yearly="399">499</span><span>/mo</span>
+            <div class="yearly-announcement" style="display:none; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Billed annually ($4,788/yr)</div>
+          </div>
+          <p class="card-text" style="margin-top:12px;">Custom configurations for global enterprises needing compliance, auditing, and bespoke scale.</p>
+          <ul class="pricing-features">
+            <li>Hybrid/Private Cloud architecture</li>
+            <li>Bespoke security and IAM auditing</li>
+            <li>SOC2 Type II compliance controls</li>
+            <li>Dedicated cloud reliability engineers</li>
+            <li>15-minute response SLA guarantee</li>
+          </ul>
+          <a href="contact.html?package=cloud-enterprise" class="btn btn-ghost" style="width:100%; justify-content:center; margin-top:20px;">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: Custom Software -->
+    <div class="tab-panel" data-panel="custom-software">
+      <div class="grid-3">
+        <!-- Tier 1 -->
+        <div class="pricing-card">
+          <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--primary-light); margin-bottom:12px;">Web Lite</div>
+          <div class="pricing-price">
+            <sup>$</sup><span class="price-amount" data-monthly="199" data-yearly="159">199</span><span>/mo</span>
+            <div class="yearly-announcement" style="display:none; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Billed annually ($1,908/yr)</div>
+          </div>
+          <p class="card-text" style="margin-top:12px;">For teams looking to launch a fast, modern corporate web app, portal, or CMS platform.</p>
+          <ul class="pricing-features">
+            <li>Custom responsive UI/UX designs</li>
+            <li>Up to 10 static pages + simple blog</li>
+            <li>Contact forms &amp; newsletter integrations</li>
+            <li>SEO and speed optimisation setup</li>
+            <li>Monthly code and plug-in updates</li>
+          </ul>
+          <a href="contact.html?package=web-lite" class="btn btn-ghost" style="width:100%; justify-content:center; margin-top:20px;">Get Started</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="pricing-card featured">
+          <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--secondary-light); margin-bottom:12px;">Application Pro</div>
+          <div class="pricing-price">
+            <sup>$</sup><span class="price-amount" data-monthly="399" data-yearly="319">399</span><span>/mo</span>
+            <div class="yearly-announcement" style="display:none; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Billed annually ($3,828/yr)</div>
+          </div>
+          <p class="card-text" style="margin-top:12px;">Ideal for active web applications with databases, logins, and API integrations.</p>
+          <ul class="pricing-features">
+            <li>Dynamic database structure (PostgreSQL)</li>
+            <li>Authentication, user roles &amp; portal</li>
+            <li>Custom API and payment gateways</li>
+            <li>Performance dashboard monitoring</li>
+            <li>DevOps hosting setup &amp; maintenance</li>
+          </ul>
+          <a href="contact.html?package=app-pro" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:20px; box-shadow:none;">Select Plan</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card">
+          <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--accent); margin-bottom:12px;">Enterprise Custom</div>
+          <div class="pricing-price">
+            <sup>$</sup><span class="price-amount" data-monthly="699" data-yearly="559">699</span><span>/mo</span>
+            <div class="yearly-announcement" style="display:none; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Billed annually ($6,708/yr)</div>
+          </div>
+          <p class="card-text" style="margin-top:12px;">For systems with complex business logic, ERP integrations, or high traffic demands.</p>
+          <ul class="pricing-features">
+            <li>Bespoke system design and software</li>
+            <li>Complete legacy software migration</li>
+            <li>Automated data pipelines &amp; analytics</li>
+            <li>Dedicated developer hours allocation</li>
+            <li>SOC2 grade code audits &amp; compliance</li>
+          </ul>
+          <a href="contact.html?package=enterprise-custom" class="btn btn-ghost" style="width:100%; justify-content:center; margin-top:20px;">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: Managed IT Support -->
+    <div class="tab-panel" data-panel="managed-support">
+      <div class="grid-3">
+        <!-- Tier 1 -->
+        <div class="pricing-card">
+          <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--primary-light); margin-bottom:12px;">Remote Support</div>
+          <div class="pricing-price">
+            <sup>$</sup><span class="price-amount" data-monthly="99" data-yearly="79">99</span><span>/mo</span>
+            <div class="yearly-announcement" style="display:none; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Billed annually ($948/yr)</div>
+          </div>
+          <p class="card-text" style="margin-top:12px;">Essential remote troubleshooting and monitoring for businesses with small office staff.</p>
+          <ul class="pricing-features">
+            <li>Remote helpdesk ticket resolution</li>
+            <li>Anti-virus &amp; basic firewall monitoring</li>
+            <li>OS updates and security patches</li>
+            <li>4-hour response time SLA</li>
+            <li>Weekly server health reporting</li>
+          </ul>
+          <a href="contact.html?package=remote-support" class="btn btn-ghost" style="width:100%; justify-content:center; margin-top:20px;">Get Started</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="pricing-card featured">
+          <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--secondary-light); margin-bottom:12px;">Proactive Operations</div>
+          <div class="pricing-price">
+            <sup>$</sup><span class="price-amount" data-monthly="199" data-yearly="159">199</span><span>/mo</span>
+            <div class="yearly-announcement" style="display:none; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Billed annually ($1,908/yr)</div>
+          </div>
+          <p class="card-text" style="margin-top:12px;">Comprehensive monitoring, support, and backups ensuring absolute continuity.</p>
+          <ul class="pricing-features">
+            <li>24/7/365 network &amp; cloud monitoring</li>
+            <li>Daily encrypted cloud backup management</li>
+            <li>Cybersecurity threat mitigation suite</li>
+            <li>1-hour critical response SLA</li>
+            <li>Monthly strategic IT consultation</li>
+          </ul>
+          <a href="contact.html?package=proactive-ops" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:20px; box-shadow:none;">Select Plan</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-card">
+          <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--accent); margin-bottom:12px;">Full Co-Managed IT</div>
+          <div class="pricing-price">
+            <sup>$</sup><span class="price-amount" data-monthly="349" data-yearly="279">349</span><span>/mo</span>
+            <div class="yearly-announcement" style="display:none; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Billed annually ($3,348/yr)</div>
+          </div>
+          <p class="card-text" style="margin-top:12px;">Acting as your in-house IT department, handling everything from hardware to compliance.</p>
+          <ul class="pricing-features">
+            <li>Complete IT asset lifecycle management</li>
+            <li>Vendor management (ISPs, licenses, hardware)</li>
+            <li>Annual penetration testing &amp; cybersecurity audit</li>
+            <li>15-minute emergency response SLA</li>
+            <li>Virtual CTO (vCTO) advisory sessions</li>
+          </ul>
+          <a href="contact.html?package=co-managed" class="btn btn-ghost" style="width:100%; justify-content:center; margin-top:20px;">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT TESTIMONIALS CAROUSEL -->
+<section class="section" id="testimonials" style="border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">Client Success Stories</div>
+      <h2 class="section-title">Trusted by <span>Industry Leaders</span></h2>
+      <p class="section-subtitle">Read how we have helped companies across India optimize their infrastructure, scale software solutions, and maintain maximum security.</p>
+    </div>
+
+    <div class="testimonials-slider-container reveal">
+      <div class="testimonials-track">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-body-card">
+            <div class="testimonial-quote-icon">“</div>
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-text-content">
+              "Stackly migrated our entire legacy manufacturing ERP to AWS with zero interruption to our production lines. Their proactive monitoring and support system has resolved minor network glitches before our teams even noticed them. Our cloud costs have decreased by 35%."
+            </div>
+            <div class="testimonial-profile">
+              <div class="testimonial-author">
+                <div class="testimonial-avatar-placeholder" style="background:linear-gradient(135deg, #3b82f6, #8b5cf6);">RK</div>
+                <div>
+                  <div class="testimonial-author-name">Rajesh Khanna</div>
+                  <div class="testimonial-author-role">Director of Operations, K-Textiles Ltd.</div>
+                </div>
+              </div>
+              <div class="testimonial-metrics-badge">⚡ -35% Infrastructure Cost</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-body-card">
+            <div class="testimonial-quote-icon">“</div>
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-text-content">
+              "We outsourced our 24/7 helpdesk and infrastructure support to Stackly. The transition was extremely smooth, and their engineers integrated perfectly with our compliance workflow. Our project deployment speed has quadrupled, and our internal staff can now focus on product research."
+            </div>
+            <div class="testimonial-profile">
+              <div class="testimonial-author">
+                <div class="testimonial-avatar-placeholder" style="background:linear-gradient(135deg, #ec4899, #f43f5e);">AS</div>
+                <div>
+                  <div class="testimonial-author-name">Anjali Sharma</div>
+                  <div class="testimonial-author-role">VP of Engineering, FinTech Flow</div>
+                </div>
+              </div>
+              <div class="testimonial-metrics-badge">📈 99.99% Network Uptime</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-body-card">
+            <div class="testimonial-quote-icon">“</div>
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-text-content">
+              "Stackly's IT audit revealed key vulnerabilities in our customer data flows. They designed and implemented a secure, containerised multi-tenant portal that helped us achieve compliance certifications ahead of schedule. Their support responsiveness is outstanding."
+            </div>
+            <div class="testimonial-profile">
+              <div class="testimonial-author">
+                <div class="testimonial-avatar-placeholder" style="background:linear-gradient(135deg, #10b981, #06b6d4);">VM</div>
+                <div>
+                  <div class="testimonial-author-name">Vikram Mehta</div>
+                  <div class="testimonial-author-role">Founder &amp; CTO, HealthStack India</div>
+                </div>
+              </div>
+              <div class="testimonial-metrics-badge">🛡️ SOC2 Compliant Portal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="slider-controls">
+        <button class="slider-arrow-btn slider-prev" aria-label="Previous slide">←</button>
+        <div class="slider-dots-container"></div>
+        <button class="slider-arrow-btn slider-next" aria-label="Next slide">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE ACCORDION FAQ -->
+<section class="section" id="faq" style="background:var(--bg-card); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">Common Inquiries</div>
+      <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+      <p class="section-subtitle">Find answers to key questions about our SLA guarantees, onboarding timelines, technology certifications, and billing flexibility.</p>
+    </div>
+
+    <div class="faq-grid">
+      <!-- FAQ Item 1 -->
+      <div class="accordion-item reveal">
+        <button class="accordion-header">
+          <span>What is Stackly's standard response SLA for critical IT issues?</span>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          For critical (Priority 1) infrastructure outages, Stackly guarantees a response time of 15 minutes or less. For standard service tickets, our helpdesk responds within 1 to 2 hours, working 24/7/365 to resolve issues proactively and ensure your business suffers no downtime.
+        </div>
+      </div>
+
+      <!-- FAQ Item 2 -->
+      <div class="accordion-item reveal reveal-delay-1">
+        <button class="accordion-header">
+          <span>How long does the initial onboarding and IT audit process take?</span>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          Our standard onboarding is completed within 7 to 14 business days. This includes a comprehensive audit of your current hardware, software, and cloud assets, mapping security gaps, installing lightweight monitoring agents, and setting up the client communication channels.
+        </div>
+      </div>
+
+      <!-- FAQ Item 3 -->
+      <div class="accordion-item reveal reveal-delay-2">
+        <button class="accordion-header">
+          <span>Can we customize our billing structure or adjust tiers mid-contract?</span>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          Yes. Our services are designed for scalability. You can scale up or scale down your support seats, cloud capacities, or developer hours mid-contract. Tiers are recalculated at the start of the next billing cycle, and if you choose yearly billing, you retain the 20% discount on updated rates.
+        </div>
+      </div>
+
+      <!-- FAQ Item 4 -->
+      <div class="accordion-item reveal reveal-delay-3">
+        <button class="accordion-header">
+          <span>Is Stackly certified to work on regulatory-sensitive healthcare and financial systems?</span>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          Absolutely. We are ISO 9001 and ISO 27001 certified. Our security division specializes in preparing and maintaining infrastructure compliant with SOC2 Type II, HIPAA (healthcare), and local RBI security guidelines for fintech operations. All data is encrypted both in transit and at rest.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="container-wide">
     <div class="footer-grid">
       <div>
-        <img src="logo.webp" alt="Stackly" class="footer-brand" style="height:40px; width:auto; margin-bottom:14px;">
+        <img src="logo.svg" alt="Stackly" class="footer-brand" style="height:40px; width:auto; margin-bottom:14px;">
         <p class="footer-desc">Delivering enterprise IT solutions at the intersection of cloud, software, and intelligent infrastructure management.</p>
         <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:16px;">📍 Stackly Salem, India</p>
         <div class="footer-socials">
